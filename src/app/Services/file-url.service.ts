@@ -2,11 +2,18 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
 import { ApiDataService } from './api-data.service';
+import { shareReplay } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FileUrlService {
+  readonly publicViewVolumes$ = this.http
+    .get<string[]>(this.apiDataService.url + '/author/articles/pdf-url', {
+      params: new HttpParams().set('accessPolicy', 'true')
+    })
+    .pipe(shareReplay(1));
+
   constructor(
     private http: HttpClient,
     private authService: AuthService,
