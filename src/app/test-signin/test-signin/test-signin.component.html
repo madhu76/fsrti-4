@@ -1,1 +1,38 @@
-<p>test-signin works!</p>
+<div class="container py-5" style="max-width: 640px;">
+  <div *ngIf="!isDev" class="alert alert-warning">
+    Test sign-in is only available in local development mode.
+  </div>
+
+  <div *ngIf="isDev" class="card shadow-sm">
+    <div class="card-header bg-primary text-white font-weight-bold">
+      Local Dev Sign-In (Dummy Auth)
+    </div>
+    <div class="card-body">
+      <p class="text-muted">
+        Pick a dummy role to test the Editorial Management System, Admin Article Upload, and Open Access / Restricted PDF flows locally:
+      </p>
+
+      <div class="d-flex flex-column">
+        <button class="btn btn-primary mb-2" (click)="loginAs('admin', '/my-submissions')">
+          Sign in as Admin (admin@jisst.local) &rarr; EMS
+        </button>
+        <button class="btn btn-outline-primary mb-2" (click)="loginAs('admin', '/admin/upload-article')">
+          Sign in as Admin (admin@jisst.local) &rarr; Upload Article Screen
+        </button>
+        <button class="btn btn-info mb-2" (click)="loginAs('subscriber', '/archive')">
+          Sign in as Subscriber (subscriber@jisst.local) &rarr; Archives
+        </button>
+        <button class="btn btn-secondary mb-2" (click)="loginAs('reader', '/archive')">
+          Sign in as Regular Reader (reader@jisst.local) &rarr; Archives
+        </button>
+        <button *ngIf="authService.isAuthenticated" class="btn btn-outline-danger mt-2" (click)="authService.logout()">
+          Sign Out
+        </button>
+      </div>
+
+      <div *ngIf="statusMessage" class="alert alert-success mt-3 mb-0">
+        {{ statusMessage }}
+      </div>
+    </div>
+  </div>
+</div>

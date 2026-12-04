@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AuthService } from './auth.service';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiDataService {
 
-  // url = 'http://localhost:3000';
-  url = 'https://jisst-backend.vercel.app'
+  url = environment.apiUrl;
   constructor(private http: HttpClient, private authService: AuthService) { }
 
   getData(route) {
