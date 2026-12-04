@@ -1,0 +1,54 @@
+.admin-upload-container {
+  max-width: 960px;
+}
+
+.page-title {
+  color: #3f51b5;
+  font-weight: 700;
+}
+
+.section-header {
+  background-color: #f4f6fb;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.open-access-box {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.open-access-box.open-access-enabled {
+  background-color: #eef9fc;
+  border-color: #17a2b8;
+}
+
+.dropzone {
+  border: 2px dashed #b8c4d9;
+  background-color: #fafbfe;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzone.dropzone-active {
+  border-color: #3f51b5;
+  background-color: #eef1fb;
+}
+
+.success-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #28a745;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.published-summary {
+  max-width: 640px;
+}

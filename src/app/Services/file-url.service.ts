@@ -1,21 +1,28 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
+import { ApiDataService } from './api-data.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FileUrlService {
-  // url='http://localhost:3000';
-  //url='https://epsbackend.herokuapp.com';
-  url='https://ipallowlistjisst.azurewebsites.net/api/GetPdfUrl' 
-  constructor(private http:HttpClient, private authService: AuthService) { }
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService,
+    private apiDataService: ApiDataService
+  ) { }
 
   getPdfUrlByItemId(item_id) {
-    return this.http.get(this.url + '?item_id=' + item_id,{
-      responseType : 'text', headers:{
-        'AccessToken': this.authService.accessToken ?? ""
-      }      
+    let headers = new HttpHeaders();
+    if (this.authService.accessToken) {
+      headers = headers.set('Authorization', 'Bearer ' + this.authService.accessToken);
+    }
+    const params = new HttpParams().set('item_id', String(item_id));
+    return this.http.get(this.apiDataService.url + '/author/articles/pdf-url', {
+      responseType: 'text',
+      headers,
+      params
     });
   }
 

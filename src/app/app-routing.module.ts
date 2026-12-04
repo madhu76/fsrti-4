@@ -24,6 +24,7 @@ import { TestSigninComponent } from './test-signin/test-signin/test-signin.compo
 import { PublicationpoliciesComponent } from './publicationpolicies/publicationpolicies.component';
 import { SpecialIssuesComponent } from './specialissues/specialissues.component';
 import { MySubmissionsComponent } from './my-submissions/my-submissions.component';
+import { AdminArticleUploadComponent } from './admin-article-upload/admin-article-upload.component';
 
 
 const routes: Routes = [
@@ -65,7 +66,8 @@ const routes: Routes = [
   { path: 'about', component: AboutComponent },
   { path: "archive", component: ArchiveComponent },
   { path: 'publicationpolicies', component: PublicationpoliciesComponent },
-  {path:'my-submissions',component:MySubmissionsComponent}
+  {path:'my-submissions',component:MySubmissionsComponent},
+  {path:'admin/upload-article',component:AdminArticleUploadComponent}
 
 ];
 

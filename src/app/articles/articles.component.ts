@@ -4,7 +4,7 @@ import { FlatTreeControl } from '@angular/cdk/tree';
 import { AuthService } from '../Services/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import mappings from '../common/vol_issue_to_props_mapping'
+import mappings, { getVolumeDisplayName, getVolumeContentsUrl } from '../common/vol_issue_to_props_mapping'
 import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
 import { HttpHeaders } from '@angular/common/http';
 import { DownloadFileService } from '../Services/download-file.service';
@@ -38,7 +38,9 @@ export class ArticlesComponent implements OnInit {
   mostView = [];
   mappings:any = {};
   currArticles:any = [];
-  isEditorialIssue:boolean = false; 
+  isEditorialIssue:boolean = false;
+  volumeDisplayName: string = '';
+  contentsUrl: string | null = null;
 
   constructor(private apiData: ApiDataService, public auth: AuthService,
     public router: Router, private activatedRoute: ActivatedRoute, private downloadFileService: DownloadFileService) { this.dataSource.data = TREE_DATA;
@@ -73,8 +75,17 @@ export class ArticlesComponent implements OnInit {
         this.articles = result;
         this.isLoading = false;
         this.activatedRoute.queryParams.subscribe(params => {
-          this.vol_issue = params['vol_issue'];
-          this.currArticles = this.articles.filter(article => article.vol_issue === this.vol_issue);
+          this.vol_issue = params['vol_issue'] ? String(params['vol_issue']) : '';
+          this.volumeDisplayName = getVolumeDisplayName(this.vol_issue);
+          this.contentsUrl = getVolumeContentsUrl(this.vol_issue);
+          const isSingleVolume = this.vol_issue && !this.vol_issue.includes('.');
+          this.currArticles = this.articles.filter(article => {
+            const artVol = article.vol_issue ? String(article.vol_issue) : '';
+            if (isSingleVolume) {
+              return artVol === this.vol_issue || artVol.startsWith(this.vol_issue + '.');
+            }
+            return artVol === this.vol_issue;
+          });
           this.isEditorialIssue = this.vol_issue==='1.1' || this.vol_issue=='3.2' || this.vol_issue==='3.3' || this.vol_issue == '4.2';
         }); 
         this.apiData.getData('/author/views')

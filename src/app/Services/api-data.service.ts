@@ -77,6 +77,15 @@ export class ApiDataService {
     return this.http.post(this.url + route, data, httpOptions);
   }
 
+  postFormData(route: string, formData: FormData) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': 'Bearer ' + this.authService.accessToken
+      })
+    };
+    return this.http.post(this.url + route, formData, httpOptions);
+  }
+
   deleteData(route, body) {
     const httpOptions = {
       headers: new HttpHeaders({

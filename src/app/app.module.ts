@@ -56,6 +56,7 @@ import { ArchiveComponent } from './archive/archive.component';
 import { PublicationpoliciesComponent } from './publicationpolicies/publicationpolicies.component';
 import { SpecialIssuesComponent } from './specialissues/specialissues.component';
 import { MySubmissionsComponent } from './my-submissions/my-submissions.component';
+import { AdminArticleUploadComponent } from './admin-article-upload/admin-article-upload.component';
 
 import { TelemetryService } from './Services/telemetry.service';
 import { TelemetryInterceptor } from './Services/telemetry.interceptor';
@@ -76,6 +77,7 @@ export function initTelemetry(telemetry: TelemetryService) {
     EditorialboardComponent,
     ConfirmPasswordMatchDirective,
     MySubmissionsComponent,
+    AdminArticleUploadComponent,
     ArticlesComponent,
     SpecialIssuesComponent,
     AuthorguidelineComponent,

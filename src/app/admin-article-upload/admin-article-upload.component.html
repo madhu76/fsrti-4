@@ -1,0 +1,377 @@
+<div class="container py-5 admin-upload-container">
+  <!-- Top Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom">
+    <div>
+      <h2 class="mb-1 page-title">Publish New Article</h2>
+      <p class="text-muted mb-0">
+        Upload and publish articles directly to a journal volume without code or database changes.
+      </p>
+    </div>
+    <a routerLink="/my-submissions" class="btn btn-outline-secondary mt-2 mt-md-0">
+      <i class="fas fa-arrow-left mr-1"></i> Back to Editorial Management System
+    </a>
+  </div>
+
+  <!-- Loading Auth State -->
+  <div *ngIf="isCheckingAuth" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="text-muted mt-3">Verifying administrator permissions...</p>
+  </div>
+
+  <!-- Access Denied / Not Logged In -->
+  <div *ngIf="!isCheckingAuth && !isAdmin" class="card shadow-sm border-danger">
+    <div class="card-body text-center py-5">
+      <i class="fas fa-lock fa-3x text-danger mb-3"></i>
+      <h4 class="mb-2">{{ needsLogin ? 'Administrator Sign-In Required' : 'Access Denied' }}</h4>
+      <p class="text-muted mb-4">
+        {{
+          needsLogin
+            ? 'Please log in with an administrator account to publish articles.'
+            : 'Only administrators are authorized to upload and publish articles.'
+        }}
+      </p>
+      <a routerLink="/my-submissions" class="btn btn-primary">
+        Return to Editorial Management System
+      </a>
+    </div>
+  </div>
+
+  <!-- Published Success View -->
+  <div *ngIf="!isCheckingAuth && isAdmin && publishedArticle" class="card shadow-sm border-success">
+    <div class="card-body text-center py-5 px-4">
+      <div class="success-icon-circle mb-3">
+        <i class="fas fa-check fa-2x text-white"></i>
+      </div>
+      <h3 class="text-success mb-2">Article Published Successfully</h3>
+      <p class="text-muted mb-4">
+        Your article is now live and visible in the journal UI.
+      </p>
+
+      <div class="published-summary text-left mx-auto mb-4 p-3 rounded bg-light border">
+        <div class="mb-2">
+          <strong>Title:</strong> {{ publishedArticle.title }}
+        </div>
+        <div class="mb-2">
+          <strong>Volume:</strong> {{ getSelectedVolumeName(publishedArticle.vol_issue) }}
+        </div>
+        <div class="mb-2">
+          <strong>Article ID:</strong> <code>{{ publishedArticle.item_id }}</code>
+        </div>
+        <div>
+          <strong>Access Level:</strong>
+          <span *ngIf="publishedArticle.isOpenAccess" class="badge badge-info ml-1">
+            <i class="fas fa-unlock-alt mr-1"></i>Open Access (Public)
+          </span>
+          <span *ngIf="!publishedArticle.isOpenAccess" class="badge badge-secondary ml-1">
+            <i class="fas fa-lock mr-1"></i>Restricted (IP / Subscriber Allowlist)
+          </span>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-buttons">
+        <a
+          [routerLink]="['/article']"
+          [queryParams]="{ item_id: publishedArticle.item_id }"
+          class="btn btn-primary mx-1 mb-2"
+        >
+          <i class="fas fa-external-link-alt mr-1"></i> View Published Article
+        </a>
+        <a
+          [routerLink]="['/articles']"
+          [queryParams]="{ vol_issue: publishedArticle.vol_issue }"
+          class="btn btn-outline-primary mx-1 mb-2"
+        >
+          <i class="fas fa-folder-open mr-1"></i> View Volume
+        </a>
+        <button type="button" class="btn btn-outline-secondary mx-1 mb-2" (click)="resetForm()">
+          <i class="fas fa-plus mr-1"></i> Publish Another Article
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Upload Form -->
+  <form
+    *ngIf="!isCheckingAuth && isAdmin && !publishedArticle"
+    [formGroup]="articleForm"
+    (ngSubmit)="onSubmit()"
+    novalidate
+  >
+    <!-- Partial-save Retry Banner -->
+    <div *ngIf="createdArticle" class="alert alert-warning shadow-sm mb-4">
+      <i class="fas fa-exclamation-triangle mr-2"></i>
+      <strong>Metadata saved (ID: {{ createdArticle.item_id }}).</strong>
+      Only the PDF upload failed. Attach or keep your PDF below and click
+      <strong>Retry PDF Upload</strong> — a duplicate article will not be created.
+    </div>
+
+    <!-- Section 1: Publication & Access -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header section-header">
+        <i class="fas fa-book-open mr-2"></i>1. Publication &amp; Access Settings
+      </div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group col-md-4">
+            <label for="vol_issue">Volume / Issue <span class="text-danger">*</span></label>
+            <select
+              id="vol_issue"
+              class="form-control"
+              formControlName="vol_issue"
+              [class.is-invalid]="articleForm.get('vol_issue').invalid && articleForm.get('vol_issue').touched"
+            >
+              <option *ngFor="let opt of volumeOptions" [value]="opt.value">
+                {{ opt.label }}
+              </option>
+            </select>
+            <small class="form-text text-muted">
+              From 2026 onward, each year has a single volume (no separate issues).
+            </small>
+          </div>
+
+          <div class="form-group col-md-4">
+            <label for="research">Article Category <span class="text-danger">*</span></label>
+            <select id="research" class="form-control" formControlName="research">
+              <option *ngFor="let type of researchTypes" [value]="type">{{ type }}</option>
+            </select>
+            <input
+              *ngIf="isCustomResearch"
+              type="text"
+              class="form-control mt-2"
+              formControlName="customResearch"
+              placeholder="Enter custom category"
+            />
+          </div>
+
+          <div class="form-group col-md-4">
+            <label for="receivedDate">Publication / Received Date <span class="text-danger">*</span></label>
+            <input
+              id="receivedDate"
+              type="text"
+              class="form-control"
+              formControlName="receivedDate"
+              placeholder="e.g., January 2026"
+              [class.is-invalid]="articleForm.get('receivedDate').invalid && articleForm.get('receivedDate').touched"
+            />
+          </div>
+        </div>
+
+        <!-- Open Access Toggle Card -->
+        <div
+          class="open-access-box p-3 rounded mt-2"
+          [class.open-access-enabled]="articleForm.get('isOpenAccess').value"
+        >
+          <div class="custom-control custom-switch">
+            <input
+              type="checkbox"
+              class="custom-control-input"
+              id="isOpenAccess"
+              formControlName="isOpenAccess"
+            />
+            <label class="custom-control-label font-weight-bold" for="isOpenAccess">
+              <i
+                class="fas mr-1"
+                [ngClass]="articleForm.get('isOpenAccess').value ? 'fa-unlock-alt text-info' : 'fa-lock text-secondary'"
+              ></i>
+              Open Access Article
+            </label>
+          </div>
+          <small class="d-block text-muted mt-1 ml-4">
+            <ng-container *ngIf="articleForm.get('isOpenAccess').value; else restrictedHint">
+              Enabled: All visitors can access this article's PDF without login or IP allowlist (same as Volumes 1 &amp; 2).
+            </ng-container>
+            <ng-template #restrictedHint>
+              Disabled: PDF access requires an allowed institutional IP address or authorized subscriber login.
+            </ng-template>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Article Metadata -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header section-header">
+        <i class="fas fa-file-alt mr-2"></i>2. Article Metadata
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="title">Article Title <span class="text-danger">*</span></label>
+          <input
+            id="title"
+            type="text"
+            class="form-control"
+            formControlName="title"
+            placeholder="Enter the full article title"
+            [class.is-invalid]="articleForm.get('title').invalid && articleForm.get('title').touched"
+          />
+          <div class="invalid-feedback">Article title is required.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-md-8">
+            <label for="author">Authors <span class="text-danger">*</span></label>
+            <input
+              id="author"
+              type="text"
+              class="form-control"
+              formControlName="author"
+              placeholder="e.g., A. First Author . B. Second Author"
+              [class.is-invalid]="articleForm.get('author').invalid && articleForm.get('author').touched"
+            />
+            <div class="invalid-feedback">Author name(s) are required.</div>
+          </div>
+
+          <div class="form-group col-md-4">
+            <label for="jname">Journal Name <span class="text-muted small">(optional)</span></label>
+            <input
+              id="jname"
+              type="text"
+              class="form-control"
+              formControlName="jname"
+              placeholder="Optional journal subtitle/note"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="aboutAuthor">About Authors / Affiliations</label>
+          <textarea
+            id="aboutAuthor"
+            rows="2"
+            class="form-control"
+            formControlName="aboutAuthor"
+            placeholder="Department, institution, address, and contact emails"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="keywords">Keywords <span class="text-danger">*</span></label>
+          <input
+            id="keywords"
+            type="text"
+            class="form-control"
+            formControlName="keywords"
+            placeholder="e.g., Machine learning; Optimization; Sustainability"
+            [class.is-invalid]="articleForm.get('keywords').invalid && articleForm.get('keywords').touched"
+          />
+          <div class="invalid-feedback">Keywords are required.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="d-flex justify-content-between align-items-center">
+            <label for="abstract" class="mb-1">Abstract <span class="text-danger">*</span></label>
+            <small class="text-muted">{{ abstractLength }} characters</small>
+          </div>
+          <textarea
+            id="abstract"
+            rows="5"
+            class="form-control"
+            formControlName="abstract"
+            placeholder="Paste the full article abstract"
+            [class.is-invalid]="articleForm.get('abstract').invalid && articleForm.get('abstract').touched"
+          ></textarea>
+          <div class="invalid-feedback">Abstract is required.</div>
+        </div>
+
+        <div class="form-group mb-0">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label for="citethisArticle" class="mb-0">Cite This Article</label>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-primary"
+              (click)="autoFillCitation()"
+            >
+              <i class="fas fa-magic mr-1"></i> Auto-fill Citation
+            </button>
+          </div>
+          <textarea
+            id="citethisArticle"
+            rows="2"
+            class="form-control"
+            formControlName="citethisArticle"
+            placeholder="e.g., Author, Title, J. Innovation Sciences and Sustainable Technologies, 6(2026), 1-12. https://doi.org/..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: PDF File Upload -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header section-header">
+        <i class="fas fa-file-pdf mr-2"></i>3. Article PDF File <span class="text-danger">*</span>
+      </div>
+      <div class="card-body">
+        <div
+          *ngIf="!selectedFile"
+          class="dropzone text-center p-4 rounded"
+          [class.dropzone-active]="isDragOver"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          (click)="pdfFileInput.click()"
+        >
+          <input
+            #pdfFileInput
+            type="file"
+            accept="application/pdf,.pdf"
+            class="d-none"
+            (change)="onFileSelected($event)"
+          />
+          <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-2"></i>
+          <h5 class="mb-1">Drag &amp; drop the PDF here, or click to browse</h5>
+          <p class="text-muted small mb-0">
+            PDF files only &bull; Maximum file size: {{ maxUploadSizeLabel }}
+          </p>
+        </div>
+
+        <div *ngIf="selectedFile" class="selected-file-card d-flex align-items-center justify-content-between p-3 rounded border bg-light">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-file-pdf fa-2x text-danger mr-3"></i>
+            <div>
+              <div class="font-weight-bold">{{ selectedFile.name }}</div>
+              <small class="text-muted">{{ formatFileSize(selectedFile.size) }}</small>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            (click)="removeSelectedFile()"
+            [disabled]="isSubmitting"
+          >
+            <i class="fas fa-times mr-1"></i> Remove
+          </button>
+        </div>
+
+        <div *ngIf="fileError" class="text-danger small mt-2">
+          <i class="fas fa-exclamation-circle mr-1"></i>{{ fileError }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress & Actions -->
+    <div *ngIf="isSubmitting" class="alert alert-info d-flex align-items-center mb-3">
+      <div class="spinner-border spinner-border-sm text-primary mr-3" role="status"></div>
+      <span>{{ submitStepMessage }}</span>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center">
+      <button
+        type="button"
+        class="btn btn-outline-secondary mr-2"
+        (click)="resetForm()"
+        [disabled]="isSubmitting"
+      >
+        Reset Form
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg px-4"
+        [disabled]="isSubmitting"
+      >
+        <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm mr-2" role="status"></span>
+        <i *ngIf="!isSubmitting" class="fas fa-upload mr-2"></i>
+        {{ createdArticle ? 'Retry PDF Upload' : 'Publish Article' }}
+      </button>
+    </div>
+  </form>
+</div>

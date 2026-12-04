@@ -4,7 +4,7 @@ import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree'
 import { ActivatedRoute } from '@angular/router';
 import { ApiDataService } from '../Services/api-data.service';
 import { DownloadFileService } from '../Services/download-file.service';
-import mappings from '../common/vol_issue_to_props_mapping'
+import mappings, { getVolumeDisplayName } from '../common/vol_issue_to_props_mapping'
 interface FoodNode {
   name: string;
   children?: FoodNode[];
@@ -73,6 +73,10 @@ export class DisplayarticleComponent implements OnInit {
 
     });
 
+  }
+
+  getVolumeName(volIssue: string): string {
+    return getVolumeDisplayName(volIssue);
   }
 
   downloadFile(event: Event, item_id) {

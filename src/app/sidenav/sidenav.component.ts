@@ -1,84 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import {FlatTreeControl} from '@angular/cdk/tree';
 import {MatTreeFlatDataSource, MatTreeFlattener} from '@angular/material/tree';
+import { getVolumeTreeData, VolumeTreeNode } from '../common/vol_issue_to_props_mapping';
 
-interface FoodNode {
+interface ExampleFlatNode {
+  expandable: boolean;
   name: string;
-  children?: FoodNode[];
+  level: number;
+  route?: string;
+  volIssue?: string;
 }
-const TREE_DATA: FoodNode[] = [
-  {
-    name: '2021',
-    children: [
-      {name: 'Volume 1, Issue 1'},
-      {name: 'Volume 1, Issue 2'},
-      {name: 'Volume 1, Issue 3'},
-      {name: 'Volume 1, Issue 4'},
-    ]
-  },
-
-  {
-    name: '2022',
-    children: [
-      {name: 'Volume 2, Issue 1'},
-      {name: 'Volume 2, Issue 2'},
-      {name: 'Volume 2, Issue 3'},
-      {name: 'Volume 2, Issue 4'}
-    ]
-  },
-  {
-    name: '2023',
-    children: [
-      {name: 'Volume 3, Issue 1'},
-      {name: 'Volume 3, Issue 2'},
-      {name: 'Volume 3, Issue 3'},
-      {name: 'Volume 3, Issue 4'}
-    ]
-  },
-  {
-    name: '2024',
-    children: [
-      {name: 'Volume 4, Issue 1'},
-      {name: 'Volume 4, Issue 2'},
-      {name: 'Volume 4, Issue 3'},
-      {name: 'Volume 4, Issue 4'}
-    ]
-  },
-  {
-    name: '2025',
-    children: [
-      {name: 'Volume 5, Issue 1'},
-      {name: 'Volume 5, Issue 2'},
-      {name: 'Volume 5, Issue 3'},
-      {name: 'Volume 5, Issue 4'}
-    ]
-  },
-  {
-    name: '2026',
-    children: [
-      {name: 'Volume 6, Issue 1'},
-      // {name: 'Volume 6, Issue 2'},
-      // {name: 'Volume 6, Issue 3'},
-      // {name: 'Volume 6, Issue 4'}
-    ]
-  },
-  {
-    name: 'Special Issues',
-    children: [
-      {name: 'Published'},
-      {name: 'Open'},
-      // {name: 'Volume 3, Issue 2'},
-      // {name: 'Volume 3, Issue 3'},
-      // {name: 'Volume 3, Issue 4'}
-    ]
-  }
-];
-
-  interface ExampleFlatNode {
-    expandable: boolean;
-    name: string;
-    level: number;
-  }
 
 @Component({
   selector: 'app-sidenav',
@@ -88,14 +19,16 @@ const TREE_DATA: FoodNode[] = [
 export class SidenavComponent implements OnInit {
 
   constructor() {
-    this.dataSource.data = TREE_DATA;
+    this.dataSource.data = getVolumeTreeData();
   }
 
-  private _transformer = (node: FoodNode, level: number) => {
+  private _transformer = (node: VolumeTreeNode, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
       name: node.name,
       level: level,
+      route: node.route,
+      volIssue: node.volIssue,
     };
   }
 
@@ -106,16 +39,12 @@ export class SidenavComponent implements OnInit {
       this._transformer, node => node.level, node => node.expandable, node => node.children);
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
-  
 
-  
   ngOnInit(): void {
- 
+
   }
-  
 
   hasChild = (_: number, node: ExampleFlatNode) => node.expandable;
   showShortDesciption = true;
-
 
 }
