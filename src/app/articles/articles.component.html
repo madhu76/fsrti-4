@@ -20,7 +20,7 @@
                         <div *ngIf="isLoading">
                             <p>...Loading</p>
                         </div>
-                        <div *ngIf="!isLoading && contentsUrl" class="row justify-content-center">
+                        <div *ngIf="!isLoading && (contentsUrl || currArticles.length > 0)" class="row justify-content-center">
                             <div class="card container-fluid text-dark bg-light md-1 mt-1 mb-3">
 
                                 <p href="#" id="content"><b>&nbsp;&nbsp;Contents</b>
@@ -28,10 +28,17 @@
                                 <div class="card-body">
 
                                     <p class="card-text" style="text-align: justify;">
-                                        <app-pdf-viewer *ngIf="isViewOnly(vol_issue)" [url]="contentsUrl" [issue]="vol_issue" documentType="contents" style="float: right;"></app-pdf-viewer>
-                                        <b><a *ngIf="publicViewVolumes && !isViewOnly(vol_issue)" href="{{contentsUrl}}" target="_blank" download
-                                                style="float: right;"><i
-                                                    class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp;Download</a> </b>
+                                        <ng-container *ngIf="contentsUrl; else generatedContents">
+                                            <app-pdf-viewer *ngIf="isViewOnly(vol_issue)" [url]="contentsUrl" [issue]="vol_issue" documentType="contents" style="float: right;"></app-pdf-viewer>
+                                            <b><a *ngIf="publicViewVolumes && !isViewOnly(vol_issue)" href="{{contentsUrl}}" target="_blank" download
+                                                    style="float: right;"><i
+                                                        class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp;Download</a> </b>
+                                        </ng-container>
+                                        <ng-template #generatedContents>
+                                            <b><a href="" (click)="downloadGeneratedContents($event)"
+                                                    style="float: right;"><i
+                                                        class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp;Download</a> </b>
+                                        </ng-template>
                                     </p>
                                 </div>
                             </div>

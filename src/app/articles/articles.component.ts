@@ -10,6 +10,7 @@ import { HttpHeaders } from '@angular/common/http';
 import { DownloadFileService } from '../Services/download-file.service';
 import { FileUrlService } from '../Services/file-url.service';
 import { NotificationService } from '../Services/notification.service';
+import { ContentsPdfService } from '../Services/contents-pdf.service';
 interface FoodNode {
   name: string;
   children?: FoodNode[];
@@ -55,9 +56,15 @@ export class ArticlesComponent implements OnInit {
 
   constructor(private apiData: ApiDataService, public auth: AuthService,
     public router: Router, private activatedRoute: ActivatedRoute, private downloadFileService: DownloadFileService,
-    private fileUrls: FileUrlService, private notifications: NotificationService) { this.dataSource.data = TREE_DATA;
+    private fileUrls: FileUrlService, private notifications: NotificationService,
+    private contentsPdfService: ContentsPdfService) { this.dataSource.data = TREE_DATA;
     this.mappings = mappings;
     }
+
+  downloadGeneratedContents(event: Event): void {
+    event.preventDefault();
+    this.contentsPdfService.downloadContentsPdf(this.vol_issue, this.currArticles);
+  }
   private _transformer = (node: FoodNode, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
