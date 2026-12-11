@@ -10,8 +10,291 @@
         </div>
         <div *ngIf="!isloading" class="col-lg-9 col-md-9 col-sm-12 description mt-2 pl-5 ">
             <div class="container pb-2 ">
-                <div style="background-color: #3f51b5; padding:1%; color: white;margin: -2%;"><b>{{getVolumeName(select.vol_issue)}}</b></div> <br>
-                <div class="row justify-content-center">
+                <div class="d-flex justify-content-between align-items-center" style="background-color: #3f51b5; padding:1%; color: white;margin: -2%;">
+                    <b>{{getVolumeName(select.vol_issue)}}</b>
+                    <button
+                        *ngIf="isAdmin && !isEditing"
+                        id="adminEditArticleBtn"
+                        type="button"
+                        class="btn btn-sm btn-light edit-article-btn"
+                        (click)="startEdit()"
+                    >
+                        <i class="fas fa-edit mr-1"></i> Edit Article
+                    </button>
+                </div> <br>
+
+                <!-- Admin Inline Edit Form -->
+                <form
+                    *ngIf="isAdmin && isEditing"
+                    [formGroup]="editForm"
+                    (ngSubmit)="saveEdit()"
+                    class="admin-edit-form"
+                    novalidate
+                >
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-header section-header">
+                            <i class="fas fa-book-open mr-2"></i>1. Publication &amp; Access Settings
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group col-md-4">
+                                    <label for="edit_vol_issue">Volume / Issue <span class="text-danger">*</span></label>
+                                    <select
+                                        id="edit_vol_issue"
+                                        class="form-control"
+                                        formControlName="vol_issue"
+                                        [class.is-invalid]="editForm.get('vol_issue').invalid && editForm.get('vol_issue').touched"
+                                    >
+                                        <option *ngFor="let opt of volumeOptions" [value]="opt.value">
+                                            {{ opt.label }}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label for="edit_research">Article Category <span class="text-danger">*</span></label>
+                                    <select id="edit_research" class="form-control" formControlName="research">
+                                        <option *ngFor="let type of researchTypes" [value]="type">{{ type }}</option>
+                                    </select>
+                                    <input
+                                        *ngIf="isCustomResearch"
+                                        type="text"
+                                        class="form-control mt-2"
+                                        formControlName="customResearch"
+                                        placeholder="Enter custom category"
+                                    />
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label for="edit_receivedDate">Publication / Received Date</label>
+                                    <input
+                                        id="edit_receivedDate"
+                                        type="text"
+                                        class="form-control"
+                                        formControlName="receivedDate"
+                                        placeholder="e.g., January 2026"
+                                    />
+                                </div>
+                            </div>
+
+                            <div
+                                class="open-access-box p-3 rounded mt-2"
+                                [class.open-access-enabled]="editForm.get('isOpenAccess').value"
+                            >
+                                <div class="custom-control custom-switch">
+                                    <input
+                                        type="checkbox"
+                                        class="custom-control-input"
+                                        id="edit_isOpenAccess"
+                                        formControlName="isOpenAccess"
+                                    />
+                                    <label class="custom-control-label font-weight-bold" for="edit_isOpenAccess">
+                                        <i
+                                            class="fas mr-1"
+                                            [ngClass]="editForm.get('isOpenAccess').value ? 'fa-unlock-alt text-info' : 'fa-lock text-secondary'"
+                                        ></i>
+                                        Open Access Article
+                                    </label>
+                                </div>
+                                <small class="d-block text-muted mt-1 ml-4">
+                                    <ng-container *ngIf="editForm.get('isOpenAccess').value; else restrictedEditHint">
+                                        Enabled: View-only for all logged-in users without IP or subscriber allowlist (same as Volumes 1 &amp; 2).
+                                    </ng-container>
+                                    <ng-template #restrictedEditHint>
+                                        Disabled: Requires an allowed institutional IP address or authorized subscriber login.
+                                    </ng-template>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-header section-header">
+                            <i class="fas fa-file-alt mr-2"></i>2. Article Metadata
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="edit_title">Article Title <span class="text-danger">*</span></label>
+                                <input
+                                    id="edit_title"
+                                    type="text"
+                                    class="form-control"
+                                    formControlName="title"
+                                    [class.is-invalid]="editForm.get('title').invalid && editForm.get('title').touched"
+                                />
+                                <div class="invalid-feedback">Article title is required.</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-8">
+                                    <label for="edit_author">Authors <span class="text-danger">*</span></label>
+                                    <input
+                                        id="edit_author"
+                                        type="text"
+                                        class="form-control"
+                                        formControlName="author"
+                                        [class.is-invalid]="editForm.get('author').invalid && editForm.get('author').touched"
+                                    />
+                                    <div class="invalid-feedback">Author name(s) are required.</div>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label for="edit_jname">Journal Name <span class="text-muted small">(optional)</span></label>
+                                    <input
+                                        id="edit_jname"
+                                        type="text"
+                                        class="form-control"
+                                        formControlName="jname"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="edit_aboutAuthor">About Authors / Affiliations</label>
+                                <textarea
+                                    id="edit_aboutAuthor"
+                                    rows="2"
+                                    class="form-control"
+                                    formControlName="aboutAuthor"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="edit_keywords">Keywords</label>
+                                <input
+                                    id="edit_keywords"
+                                    type="text"
+                                    class="form-control"
+                                    formControlName="keywords"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="edit_abstract" class="mb-1">Abstract <span class="text-danger">*</span></label>
+                                    <small class="text-muted">{{ abstractLength }} characters</small>
+                                </div>
+                                <textarea
+                                    id="edit_abstract"
+                                    rows="5"
+                                    class="form-control"
+                                    formControlName="abstract"
+                                    [class.is-invalid]="editForm.get('abstract').invalid && editForm.get('abstract').touched"
+                                ></textarea>
+                                <div class="invalid-feedback">Abstract is required.</div>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="edit_citethisArticle" class="mb-0">Cite This Article</label>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-primary"
+                                        (click)="autoFillCitation()"
+                                    >
+                                        <i class="fas fa-magic mr-1"></i> Auto-fill Citation
+                                    </button>
+                                </div>
+                                <textarea
+                                    id="edit_citethisArticle"
+                                    rows="2"
+                                    class="form-control"
+                                    formControlName="citethisArticle"
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-header section-header">
+                            <i class="fas fa-file-pdf mr-2"></i>3. Replace Article PDF <span class="text-muted small">(optional)</span>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                id="pdfDeleteDisclaimer"
+                                class="alert mb-3"
+                                [ngClass]="selectedFile ? 'alert-danger' : 'alert-warning'"
+                                role="alert"
+                            >
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                <strong>Disclaimer:</strong> Uploading a new PDF will permanently delete the old PDF from Cloudinary once the new PDF is uploaded and the database is updated with the new URL.
+                            </div>
+
+                            <div
+                                *ngIf="!selectedFile"
+                                class="dropzone text-center p-4 rounded"
+                                [class.dropzone-active]="isDragOver"
+                                (dragover)="onDragOver($event)"
+                                (dragleave)="onDragLeave($event)"
+                                (drop)="onDrop($event)"
+                                (click)="editPdfFileInput.click()"
+                            >
+                                <input
+                                    #editPdfFileInput
+                                    type="file"
+                                    accept="application/pdf,.pdf"
+                                    class="d-none"
+                                    (change)="onFileSelected($event)"
+                                />
+                                <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                                <p class="mb-1 font-weight-bold">Drag &amp; drop a replacement PDF here, or click to browse</p>
+                                <p class="text-muted small mb-0">
+                                    Leave empty to keep the current PDF &bull; PDF only &bull; Max {{ maxUploadSizeLabel }}
+                                </p>
+                            </div>
+
+                            <div *ngIf="selectedFile" class="d-flex align-items-center justify-content-between p-3 rounded border bg-light">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-file-pdf fa-2x text-danger mr-3"></i>
+                                    <div>
+                                        <div class="font-weight-bold">{{ selectedFile.name }}</div>
+                                        <small class="text-muted">{{ formatFileSize(selectedFile.size) }}</small>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    (click)="removeSelectedFile()"
+                                    [disabled]="isSaving"
+                                >
+                                    <i class="fas fa-times mr-1"></i> Remove
+                                </button>
+                            </div>
+
+                            <div *ngIf="fileError" class="text-danger small mt-2">
+                                <i class="fas fa-exclamation-circle mr-1"></i>{{ fileError }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="isSaving" class="alert alert-info d-flex align-items-center mb-3">
+                        <div class="spinner-border spinner-border-sm text-primary mr-3" role="status"></div>
+                        <span>{{ saveStepMessage }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-end mb-4">
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary mr-2"
+                            (click)="cancelEdit()"
+                            [disabled]="isSaving"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            id="saveArticleEditBtn"
+                            type="submit"
+                            class="btn btn-primary"
+                            [disabled]="isSaving"
+                        >
+                            <span *ngIf="isSaving" class="spinner-border spinner-border-sm mr-2" role="status"></span>
+                            <i *ngIf="!isSaving" class="fas fa-save mr-1"></i>
+                            {{ selectedFile ? 'Save Changes & Replace PDF' : 'Save Changes' }}
+                        </button>
+                    </div>
+                </form>
+
+                <div *ngIf="!isEditing" class="row justify-content-center">
                     <div class="card text-dark bg-light md-1 mt-1">
                         <div class="card-header" style="color: #3f51b5;">
                             <span class="bg-warning tag" *ngIf="select.research==original">
