@@ -3,16 +3,16 @@
 }
 
 .page-title {
-  color: #3f51b5;
+  color: var(--journal-navy);
   font-weight: 700;
 }
 
 .section-header {
-  background-color: #f4f6fb;
-  color: #2c3e50;
+  background-color: #f3f6f8;
+  color: var(--journal-navy);
   font-weight: 600;
   font-size: 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--journal-border);
 }
 
 .open-access-box {
@@ -35,8 +35,8 @@
 
 .dropzone:hover,
 .dropzone.dropzone-active {
-  border-color: #3f51b5;
-  background-color: #eef1fb;
+  border-color: var(--journal-blue);
+  background-color: #f0f6fa;
 }
 
 .success-icon-circle {

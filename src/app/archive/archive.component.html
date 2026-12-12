@@ -6,10 +6,8 @@
         </div>
 
         <div class="col-lg-9 col-md-9 col-sm-12 description mt-2 ">
-
-            <h1 style="text-align: center; font-weight: bolder;">Archives</h1> 
-            <br />
-            <br />
+            <div class="hpg-breadcrumb">Location: <a routerLink="/">Home</a> &raquo; All Volumes</div>
+            <h1 class="hpg-page-title">Archives &amp; Volumes</h1>
             <ng-container *ngFor="let group of archiveYears; let last = last">
                 <h2>{{ group.heading }}</h2><br />
                 <h3 *ngFor="let entry of group.entries">

@@ -1,8 +1,9 @@
-.author-menu{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
+:host {
+  display: block;
+  min-height: 60vh;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-*{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
+.author-menu {
+  color: var(--journal-navy);
 }

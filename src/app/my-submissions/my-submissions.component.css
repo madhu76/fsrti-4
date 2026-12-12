@@ -1,37 +1,124 @@
-/* Optional custom styles */
-.table td, .table th {
-    vertical-align: middle;
-  }
-  
-  .table thead th {
-    vertical-align: bottom;
-  }
-
-  
-  .container {
-    max-width: 95%;
-    padding: 15px;
-  }
-
-  .table-responsive {
-    width: 100%;
-    overflow-x: auto;
-  }
-
-  .editorial-table {
-    min-width: 1200px;
-  }
-
- .td{
-    resize: both;
- }
-
- .small-column {
-  width: 20%;
-  overflow: wrap;
+.container {
+  max-width: 1560px;
+  width: calc(100% - 24px);
+  padding: 18px 16px;
+  border: 1px solid var(--journal-border);
+  background: #ffffff;
 }
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+  padding: 8px 7px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.table thead th {
+  vertical-align: middle;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.editorial-table {
+  width: 100%;
+  min-width: 1120px;
+  table-layout: auto;
+}
+
+.editorial-table th:nth-child(1),
+.editorial-table td:nth-child(1) {
+  width: 78px;
+  white-space: nowrap;
+}
+
+.small-column {
+  min-width: 210px;
+  max-width: 300px;
+  width: auto;
+  overflow-wrap: break-word;
+}
+
 .smaller-column {
-  width: 10%;
-  overflow: wrap;
+  width: 82px;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.editorial-table th:nth-child(4),
+.editorial-table td:nth-child(4) {
+  width: 145px;
+}
+
+.table select.form-control {
+  min-width: 132px;
+  font-size: 12.5px;
+  padding: 3px 6px;
+  height: auto;
+}
+
+.editorial-table th:nth-child(5),
+.editorial-table td:nth-child(5) {
+  width: 72px;
+  white-space: nowrap;
+}
+
+.editorial-table th:nth-child(6),
+.editorial-table td:nth-child(6) {
+  width: 115px;
+}
+
+.editorial-table th:nth-child(7),
+.editorial-table td:nth-child(7) {
+  width: 135px;
+}
+
+.editorial-table th:nth-child(8),
+.editorial-table td:nth-child(8) {
+  width: 110px;
+}
+
+.editorial-table th:nth-child(9),
+.editorial-table td:nth-child(9) {
+  width: 108px;
+}
+
+.editorial-table th:nth-child(10),
+.editorial-table td:nth-child(10) {
+  width: 76px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.editorial-table td:nth-child(10) .btn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+.editorial-table .btn-link {
+  font-size: 13px;
+}
+
+.td {
+  resize: both;
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    width: 100%;
+    padding: 14px;
+  }
 }
 

@@ -1,22 +1,17 @@
-/* Custom CSS for Article Submission Page */
-
-.container {
-  justify-content: center;
-  /* Center horizontally */
-  align-items: center;
-  /* Center vertically */
-  padding: 15px;
-  /* Add some padding inside the container */
-  width: 100%;
-  /* Make sure it takes up to 100% of the flex container */
-  margin: auto;
-  /* Additional centering for older browsers */
+.submission-page {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 28px;
+  border: 1px solid var(--journal-border);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(27, 56, 83, 0.045);
 }
 
-
-h2 {
-  color: #0056b3;
-  /* Bootstrap primary color */
+.submission-page > h2 {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--journal-border);
+  color: var(--journal-navy);
 }
 
 .form-label {
@@ -24,10 +19,18 @@ h2 {
 }
 
 .btn-primary {
-  background-color: #0056b3;
-  border: none;
+  background-color: var(--journal-accent);
+  border-color: var(--journal-accent);
 }
 
 .btn-primary:hover {
-  background-color: #004494;
+  background-color: var(--journal-accent-hover);
+  border-color: var(--journal-accent-hover);
+}
+
+@media (max-width: 767.98px) {
+  .submission-page {
+    margin: 18px auto;
+    padding: 18px;
+  }
 }

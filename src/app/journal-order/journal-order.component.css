@@ -1,33 +1,74 @@
-.sidenav{
-    text-align: center;
-    padding: 20px;
-}
-.sidenav .btn{
-    background-color: #3f51b5;
-    color: white;
-    font-size: 20px;
+.order-intro {
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #313131;
 }
 
+.order-section {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eaeaea;
+}
 
-.btn{
-    width: 250px; 
-    font-family: NexusSerif,Georgia,serif;
-    font-size: 16px; 
-    
+.order-subheading {
+  margin: 0 0 12px !important;
+  color: #c0392b !important;
+  font-size: 18px !important;
+  font-weight: 700;
 }
-.btn:focus{
-    box-shadow:none !important;
+
+.order-table {
+  max-width: 620px;
+  margin-bottom: 14px;
+  background: #ffffff;
 }
-#sub{
-    font-weight: 1000;
-    font-size: 30px;
+
+.order-table thead th {
+  background-color: #333333;
+  border-color: #333333;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
 }
-.description{
-    font-family: NexusSerif,Georgia,serif;
+
+.order-table tbody th,
+.order-table tbody td {
+  padding: 11px 14px;
+  font-size: 14.5px;
+  color: #313131;
+  text-align: left;
 }
-td,th{
-    font: bold;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: center;
+
+.order-table tbody th {
+  font-weight: 600;
+}
+
+.order-download {
+  margin-top: 8px;
+}
+
+.order-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.order-note {
+  padding: 14px 16px;
+  background: #f9fafb;
+  border-left: 3px solid #8e1530;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #313131;
+}
+
+.order-address {
+  margin: 8px 0 0;
+  font-style: normal;
+  line-height: 1.6;
 }

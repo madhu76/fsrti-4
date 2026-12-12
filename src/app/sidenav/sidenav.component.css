@@ -1,21 +1,178 @@
-.sidenav{
-    text-align: center;
-    padding: 20px;
+:host {
+  display: block;
+  width: 100%;
+  max-width: 210px;
 }
-.sidenav .btn{
-    background-color: #3f51b5;
-    color: white;
-    font-size: 20px;
+
+.sidenav.qk_left_container {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.btn{
-    width: 250px; 
-    font-family: NexusSerif,Georgia,serif;
-    font-size: 16px; 
-    
+
+.qkmenu {
+  padding-bottom: 24px;
 }
-.btn:focus{
-    box-shadow:none !important;
+
+.qk-side-heading {
+  margin: 0 0 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 34px;
+  color: #313131;
 }
-a{
-    text-decoration: none;
+
+.qk-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.qk-menu-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 30px;
+}
+
+.qk-menu-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #313131;
+  text-decoration: none;
+}
+
+.qk-menu-list a::before {
+  content: "•";
+  color: #999999;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.qk-menu-list a:hover,
+.qk-menu-list a.is-active {
+  color: #2267c7;
+}
+
+.qk-menu-list a:hover::before,
+.qk-menu-list a.is-active::before {
+  color: #2267c7;
+}
+
+.Vol_Iss {
+  padding-bottom: 24px;
+}
+
+.qk-vol-links {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.qk-vol-links li {
+  line-height: 32px;
+}
+
+.qk-vol-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #313131;
+  text-decoration: none;
+}
+
+.qk-vol-links a::before {
+  content: "▸";
+  color: #999999;
+  font-size: 13px;
+}
+
+.qk-vol-links a:hover {
+  color: #2267c7;
+}
+
+.qk-vol-links a:hover::before {
+  color: #2267c7;
+}
+
+.sidenav .tree {
+  margin: 4px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.sidenav .mat-tree {
+  background: transparent;
+}
+
+.sidenav .qk-tree-parent,
+.sidenav .qk-tree-leaf {
+  min-height: 28px !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+.qk-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  color: #313131;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qk-tree-toggle:hover {
+  color: #2267c7;
+}
+
+.qk-toggle-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #999999;
+  font-size: 11px;
+  line-height: 1;
+  color: #555555;
+  flex-shrink: 0;
+}
+
+.qk-leaf-link {
+  display: block;
+  padding: 3px 0 3px 22px;
+  font-size: 14px;
+  color: #555555;
+  text-decoration: none;
+}
+
+.qk-leaf-link:hover {
+  color: #2267c7;
+  text-decoration: underline;
+}
+
+.tree-node-label {
+  font-weight: 400;
+  color: inherit;
+}
+
+@media (max-width: 991.98px) {
+  :host {
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
 }

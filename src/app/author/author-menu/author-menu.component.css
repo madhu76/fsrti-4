@@ -1,8 +1,30 @@
-.author-menu{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
+.author-menu,
+.author-menu * {
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-*{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
+mat-card {
+  border-top: 2px solid var(--journal-navy);
+}
+
+mat-card h3 {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--journal-border);
+  color: var(--journal-navy);
+}
+
+.submit-options,
+.revision-options,
+.completed-options {
+  color: var(--journal-blue);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.submit-options:hover,
+.revision-options:hover,
+.completed-options:hover {
+  color: var(--journal-blue-hover);
+  text-decoration: underline;
 }

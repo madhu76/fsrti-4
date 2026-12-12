@@ -188,7 +188,7 @@
             >
               View
             </button>
-            <span *ngIf="isAdmin || isAssociateEditor">|</span>
+            <span *ngIf="isAdmin || isAssociateEditor" class="mx-1">|</span>
             <button
               *ngIf="isAdmin || isAssociateEditor"
               class="btn btn-link p-0"
@@ -231,7 +231,7 @@
           </td>
 
           <td *ngIf="isAdmin || isAssociateEditor">
-            <span *ngIf="!submission.reviewers?.length" class="text-muted">None</span>
+            <span *ngIf="!submission.reviewers?.length" class="text-muted d-block">None</span>
             <div *ngFor="let reviewer of submission.reviewers; let i = index" class="small">
               {{ i + 1 }}. {{ reviewer.name }}<br />
               <a [href]="'mailto:' + reviewer.email">{{ reviewer.email }}</a>

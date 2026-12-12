@@ -1,4 +1,426 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --journal-navy: #313131;
+  --journal-blue: #2267c7;
+  --journal-blue-hover: #144083;
+  --journal-accent: #8e1530;
+  --journal-accent-hover: #731026;
+  --journal-crimson: #c0392b;
+  --journal-text: #313131;
+  --journal-muted: #666666;
+  --journal-border: #eaeaea;
+  --journal-surface: #f9fafb;
+  --journal-footer: #333333;
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--journal-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-main-wrapper {
+  flex: 1 0 auto;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+/* Normalize inner-page top spacing so every page sits neatly under the persistent masthead */
+.page-main-wrapper > * > .container {
+  padding-top: 22px !important;
+  padding-bottom: 32px;
+}
+
+.page-main-wrapper > * > .container > br:first-child,
+.page-main-wrapper > * > .container > br:nth-child(2),
+.page-main-wrapper > * > br:first-child {
+  display: none;
+}
+
+/* Align Bootstrap sidenav column with the 200px Hill Publishing left rail */
+@media (min-width: 992px) {
+  .page-main-wrapper .row > .col-lg-3:has(app-sidenav),
+  .page-main-wrapper .row > .col-lg-4:has(app-sidenav) {
+    flex: 0 0 230px;
+    max-width: 230px;
+    justify-content: flex-start !important;
+    padding-right: 24px;
+  }
+
+  .page-main-wrapper .row > .col-lg-3:has(app-sidenav) + .col-lg-9,
+  .page-main-wrapper .row > .col-lg-4:has(app-sidenav) + .col-lg-8,
+  .page-main-wrapper .row > .col-lg-3:has(app-sidenav) + mat-tab-group.col-lg-9 {
+    flex: 1 1 0%;
+    max-width: none;
+    padding-left: 16px !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #313131;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hpg-breadcrumb {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #555555;
+  line-height: 1.4;
+}
+
+.hpg-breadcrumb a {
+  color: #2267c7;
+  text-decoration: none;
+}
+
+.hpg-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.hpg-page-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #313131;
+}
+
+.description {
+  color: var(--journal-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.description p,
+.description li,
+.description div {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.description h1 {
+  margin-bottom: 18px;
+  color: #313131;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: left !important;
+}
+
+.description h2 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  color: var(--journal-crimson);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.description #title {
+  display: inline-block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  color: var(--journal-crimson) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+.description a {
+  color: var(--journal-blue);
+  text-decoration: none;
+}
+
+.description a:hover {
+  color: var(--journal-blue-hover);
+  text-decoration: underline;
+}
+
+.description .myhoverclass,
+.description .title {
+  position: relative;
+}
+
+.description .myhoverclass p {
+  margin-bottom: 10px;
+  font-size: 15px !important;
+  line-height: 1.6;
+  color: #313131;
+}
+
+.description .myhoverclasscontent {
+  position: absolute;
+  z-index: 10;
+  display: none;
+  width: min(560px, calc(100vw - 48px));
+  padding: 14px 16px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.description .title:hover .myhoverclasscontent,
+.description .title:focus-within .myhoverclasscontent {
+  display: block;
+}
+
+.description .myhoverclass:hover .name {
+  color: var(--journal-blue);
+}
+
+/* Editorial content pages (.jumbotron) rendered borderless like Hill Publishing */
+.jumbotron {
+  margin-bottom: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #313131;
+}
+
+.jumbotron .display-3 {
+  margin: 0 0 14px;
+  color: #313131;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.jumbotron hr.my-4 {
+  margin-top: 10px !important;
+  margin-bottom: 18px !important;
+  border-top: 1px solid #eaeaea;
+}
+
+.jumbotron h2 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  color: var(--journal-crimson) !important;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.jumbotron p,
+.jumbotron li,
+.jumbotron div {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #313131;
+}
+
+.jumbotron img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--journal-blue);
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--journal-blue-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.btn {
+  border-radius: 3px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--journal-accent);
+  border-color: var(--journal-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--journal-accent-hover);
+  border-color: var(--journal-accent-hover);
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  border-color: var(--journal-blue);
+  color: var(--journal-blue);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--journal-blue);
+  border-color: var(--journal-blue);
+  color: #ffffff;
+}
+
+.form-control,
+.custom-select {
+  border-color: #cccccc;
+  border-radius: 3px;
+  color: var(--journal-text);
+}
+
+.form-control:focus,
+.custom-select:focus {
+  border-color: var(--journal-blue);
+  box-shadow: 0 0 0 0.15rem rgba(34, 103, 199, 0.14);
+}
+
+.card,
+.mat-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom-color: #e5e5e5;
+  color: #313131;
+  font-weight: 600;
+}
+
+.table thead.thead-dark th {
+  background-color: #333333;
+  border-color: #333333;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.table td,
+.table th {
+  border-color: #e5e5e5;
+  font-size: 14px;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fafafa;
+}
+
+.alert {
+  border-radius: 3px;
+}
+
+.mat-tab-group .mat-tab-label {
+  color: #555555;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.mat-tab-group .mat-tab-label-active {
+  color: #8e1530;
+}
+
+.mat-tab-group .mat-ink-bar {
+  background-color: #8e1530 !important;
+}
+
+.mat-card {
+  color: var(--journal-text);
+}
+
+.mat-tree {
+  background: transparent;
+}
+
+app-root [style*="color: blue"],
+app-root [style*="color: #0000ff"],
+app-root [style*="color: #3f51b5"] {
+  color: var(--journal-blue) !important;
+}
+
+app-root [style*="background-color: #3f51b5"] {
+  background-color: #ffffff !important;
+  color: #313131 !important;
+  border: 1px solid #ececec;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.hpg-pdf-viewer-box app-pdf-viewer button,
+.hpg-pdf-viewer-box app-pdf-viewer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background: #ffffff;
+  border: 1px solid #2267c7;
+  border-radius: 3px;
+  color: #2267c7 !important;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hpg-pdf-viewer-box app-pdf-viewer button:hover,
+.hpg-pdf-viewer-box app-pdf-viewer a:hover {
+  background: #2267c7;
+  border-color: #2267c7;
+  color: #ffffff !important;
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    max-width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  h1,
+  .jumbotron .display-3 {
+    font-size: 20px;
+  }
+
+  h2,
+  .jumbotron h2 {
+    font-size: 17px;
+  }
+}

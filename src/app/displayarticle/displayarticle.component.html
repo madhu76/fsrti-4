@@ -1,27 +1,30 @@
-<div class="container pt-5">
-    <div class="row">
+<div class="hpg-article-page">
+  <div class="hpg-article-layout" [class.is-editing]="isAdmin && isEditing">
+    <div class="hpg-left-col">
+      <app-sidenav></app-sidenav>
+    </div>
 
-        <div class="col-lg-3 col-md-3 col-sm-12" style="display: flex;justify-content: center;">
-            <app-sidenav></app-sidenav>
+    <main class="hpg-center-col description">
+      <div *ngIf="isloading" class="hpg-loading">Loading article...</div>
+
+      <ng-container *ngIf="!isloading">
+        <div class="hpg-breadcrumb">
+          Location: <a routerLink="/">Home</a> &raquo;
+          <a [routerLink]="['/articles']" [queryParams]="{ vol_issue: select.vol_issue }">{{ getVolumeName(select.vol_issue) || 'Articles' }}</a> &raquo;
+          <span>Article Details</span>
         </div>
 
-        <div *ngIf="isloading">
-            <p>...loading </p>
+        <div class="hpg-detail-topbar" *ngIf="isAdmin && !isEditing">
+          <span class="hpg-vol-badge">{{ getVolumeName(select.vol_issue) }}</span>
+          <button
+            id="adminEditArticleBtn"
+            type="button"
+            class="btn btn-sm btn-outline-primary edit-article-btn"
+            (click)="startEdit()"
+          >
+            <i class="fas fa-edit mr-1"></i> Edit Article
+          </button>
         </div>
-        <div *ngIf="!isloading" class="col-lg-9 col-md-9 col-sm-12 description mt-2 pl-5 ">
-            <div class="container pb-2 ">
-                <div class="d-flex justify-content-between align-items-center" style="background-color: #3f51b5; padding:1%; color: white;margin: -2%;">
-                    <b>{{getVolumeName(select.vol_issue)}}</b>
-                    <button
-                        *ngIf="isAdmin && !isEditing"
-                        id="adminEditArticleBtn"
-                        type="button"
-                        class="btn btn-sm btn-light edit-article-btn"
-                        (click)="startEdit()"
-                    >
-                        <i class="fas fa-edit mr-1"></i> Edit Article
-                    </button>
-                </div> <br>
 
                 <!-- Admin Inline Edit Form -->
                 <form
@@ -294,58 +297,75 @@
                     </div>
                 </form>
 
-                <div *ngIf="!isEditing" class="row justify-content-center">
-                    <div class="card text-dark bg-light md-1 mt-1">
-                        <div class="card-header" style="color: #3f51b5;">
-                            <span class="bg-warning tag" *ngIf="select.research==original">
-                                    <div class="circle" style="display: inline;" ></div>{{select.research}}</span>
+                <article *ngIf="!isEditing" class="hpg-detail-article">
+                  <div class="hpg-article-meta-top">
+                    <span class="hpg-article-type">{{ select.research || 'Article' }}</span>
+                    <span class="hpg-oa-label" *ngIf="select.isOpenAccess">Open Access</span>
+                  </div>
 
-                            <span class="bg-success tag" *ngIf="select.research!=original">
-                                        <div class="circle" style="display: inline;" ></div>{{select.research}}</span>
-                            <span class="badge badge-info ml-2" *ngIf="select.isOpenAccess" style="padding: 4px 8px; font-size: 12px;">
-                                <i class="fa fa-unlock-alt mr-1"></i>Open Access
-                            </span><br><br>
-                            <p><b style="font-size: 16px;">{{select.title}}</b> </p>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-title"> {{select.author}}</p>
-                            <p class="card-title"> {{select.aboutAuthor}}</p>
-                            <p class="card-title"> {{select.jname}}</p>
+                  <h1 class="hpg-detail-title">{{ select.title }}</h1>
 
-                            <p class="card-text">{{select.receivedDate}}</p>
+                  <p class="hpg-detail-authors">{{ select.author }}</p>
+                  <p class="hpg-detail-affil" *ngIf="select.aboutAuthor">{{ select.aboutAuthor }}</p>
+                  <p class="hpg-detail-journal" *ngIf="select.jname">{{ select.jname }}</p>
+                  <p class="hpg-detail-date" *ngIf="select.receivedDate">
+                    <strong>Published / Received:</strong> {{ select.receivedDate }}
+                  </p>
 
-                            <p class="card-text justify-content-between" style="text-align: justify;">
-                                <b>Abstract </b> <br> {{select.abstract}}
-                            </p>
+                  <section class="hpg-detail-section" *ngIf="select.abstract">
+                    <h2 class="hpg-detail-heading">Abstract</h2>
+                    <p class="hpg-detail-prose">{{ select.abstract }}</p>
+                  </section>
 
-                            <hr>
-                            <p class="card-text justify-content-between" style="text-align: justify;" *ngIf="select.item_id!=2021001001">
-                                <b>Keywords</b> <br> {{select.keywords}}
-                            </p>
-                            <hr>
-                            <p class="card-text justify-content-between" style="text-align: justify;">
-                                <b>Cite This Article</b> <br> {{select.citethisArticle}}
-                            </p>
-                            <hr>
+                  <section class="hpg-detail-section" *ngIf="select.item_id != 2021001001 && select.keywords">
+                    <h2 class="hpg-detail-heading">Keywords</h2>
+                    <p class="hpg-detail-prose">{{ select.keywords }}</p>
+                  </section>
 
-                            <p style=" text-align: center; "><i class="fa fa-eye" style="float: left; font-size: larger;">&nbsp;&nbsp;&nbsp;  <b>{{select.views}}</b> </i>
-                                <i *ngIf="publicViewVolumes && !viewOnly" class="fa fa-download" style="font-size: larger;">&nbsp;&nbsp;&nbsp;  <b>{{select.downloads}}</b> </i>
-                                <!-- {{select.fileUrl}} -->
-                                <app-pdf-viewer *ngIf="viewOnly" [itemId]="select.item_id" [issue]="select.vol_issue" style="float: right;"></app-pdf-viewer>
-                                <a *ngIf="publicViewVolumes && !viewOnly" id="downloadpass" href=""  (click)="downloadFile($event, select.item_id)" style="float: right; font-size: larger;">
-                                    <i class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp; <b>Download</b> </a>
-<!--                                 <button (click)="password()" style="border: #3f51b5;"><h3>CLick here to download</h3> </button> -->
-                                            <!-- <a id="downloadpass" href="{{item.fileUrl}}" style="display: none" download="" target="_blank" style="float: right; font-size: larger;" (click)="countDownloads()" ><i
-                                                class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp; <b>Download</b> </a> -->
-<!--                                  <a id="downloadpass" href="{{select.fileUrl}}" download="file" target="_blank" style="float: right; font-size: larger; display: none;" (click)="countDownloads()"><i
-                                                    class="fa fa-file-pdf"></i>&nbsp;&nbsp;&nbsp; <b></b> </a> -->
-                            </p>
+                  <section class="hpg-detail-section" *ngIf="select.citethisArticle">
+                    <h2 class="hpg-detail-heading">Cite This Article</h2>
+                    <p class="hpg-detail-cite">{{ select.citethisArticle }}</p>
+                  </section>
+                </article>
+      </ng-container>
+    </main>
 
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Right Action Rail (Hill Publishing Article Details Sidebar) -->
+    <aside class="hpg-right-col" *ngIf="!isloading && !isEditing">
+      <div class="hpg-action-stack">
+        <div *ngIf="viewOnly" class="hpg-pdf-viewer-box">
+          <app-pdf-viewer [itemId]="select.item_id" [issue]="select.vol_issue"></app-pdf-viewer>
         </div>
-    </div>
+
+        <a
+          *ngIf="canDownload"
+          id="downloadpass"
+          href=""
+          (click)="downloadFile($event, select.item_id)"
+          class="hpg-download-cta"
+        >
+          <i class="fa fa-file-pdf"></i> Download PDF
+        </a>
+
+        <a
+          [routerLink]="['/articles']"
+          [queryParams]="{ vol_issue: select.vol_issue }"
+          class="hpg-secondary-cta"
+        >
+          Back to {{ getVolumeName(select.vol_issue) || 'Issue' }}
+        </a>
+      </div>
+
+      <div class="hpg-stats-box">
+        <div class="hpg-stat-block">
+          <div class="hpg-stat-label">Total Views</div>
+          <div class="hpg-stat-value">{{ select.views || 0 }}</div>
+        </div>
+        <div class="hpg-stat-block" *ngIf="canDownload">
+          <div class="hpg-stat-label">Downloads</div>
+          <div class="hpg-stat-value">{{ select.downloads || 0 }}</div>
+        </div>
+      </div>
+    </aside>
+  </div>
 </div>
-<br><br>

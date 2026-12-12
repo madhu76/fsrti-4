@@ -1,49 +1,52 @@
 
-        <div class="sidenav">
-          <a routerLink="/submission" class="btn btn-primary">Article Submission</a><br><br>
-          <a routerLink="/publisher" class="btn btn-primary">Publisher</a><br><br>
-  
-          <a href="#tree" class="btn btn-primary">View Articles</a>
-          <div>
-          <div class="tree">
-            <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-              <!-- This is the tree node template for leaf nodes -->
-  
-              <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
-                <!-- use a disabled button to provide padding for tree leaf -->
-                <button mat-icon-button disabled></button>
-                <a *ngIf="node.route" [routerLink]="[node.route]" [queryParams]="{vol_issue: node.volIssue}">
-                  <span style="background-color: white; color: #ff7f50; font-size: 17px; font-weight: 1000;">{{node.name}}</span>
-                </a>
-              </mat-tree-node>
-  
-              <!-- This is the tree node template for expandable nodes -->
-  
-              <mat-tree-node *matTreeNodeDef="let node;when: hasChild" matTreeNodePadding>
-                <button style="outline:none;border: none; " mat-icon-button matTreeNodeToggle
-                  [attr.aria-label]="'Toggle ' + node.name">
-  
-                  <mat-icon class="mat-icon-rtl-mirror">
-                    {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
-                  </mat-icon>
-                   
-                </button>
-                <span style="font-size: 17px; font-weight: 1000;color: #ff7f50"><i class="fas fa-folder"></i>
-                  {{node.name}}</span>
-              </mat-tree-node>
-  
-            </mat-tree>
-            
-          </div>
+<aside class="sidenav qk_left_container" aria-label="Journal Navigation">
+  <div class="qkmenu">
+    <h2 class="qk-side-heading">Journal Menu</h2>
+    <ul class="qk-menu-list">
+      <li><a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+      <li><a routerLink="/about" routerLinkActive="is-active">About the Journal</a></li>
+      <li><a routerLink="/editorial" routerLinkActive="is-active">Editorial Board</a></li>
+      <li><a routerLink="/advisory" routerLinkActive="is-active">Advisory Committee</a></li>
+      <li><a routerLink="/management" routerLinkActive="is-active">Management Team</a></li>
+      <li><a routerLink="/guideliness" routerLinkActive="is-active">Authors' Guidelines</a></li>
+      <li><a [routerLink]="['/specialissues']" [queryParams]="{ vol_issue: 'Open' }" routerLinkActive="is-active">Special Issue</a></li>
+      <li><a routerLink="/publicationpolicies" routerLinkActive="is-active">Policies &amp; Ethics</a></li>
+      <li><a routerLink="/abstracting" routerLinkActive="is-active">Indexing</a></li>
+      <li><a routerLink="/publisher" routerLinkActive="is-active">Publisher</a></li>
+      <li><a routerLink="/order" routerLinkActive="is-active">Order Journal</a></li>
+      <li><a routerLink="/submission" routerLinkActive="is-active">Article Submission</a></li>
+    </ul>
+  </div>
 
-          
-        </div>
-  
-          <br><br>
-          <a routerLink="/guideliness" class="btn btn-primary">Guidelines for Authors</a><br><br>
-          <a routerLink="/abstracting" class="btn btn-primary">Abstracting/Indexing</a><br><br>
-          <!-- <a routerLink="/construction" class="btn btn-primary">Track Your Paper</a><br><br> -->
-          <a routerLink="/order" class="btn btn-primary">Order Journal</a>
-        </div>
+  <div class="Vol_Iss">
+    <h2 class="qk-side-heading">Volumes &amp; Issues</h2>
+    <ul class="qk-vol-links">
+      <li><a [routerLink]="['/articles']" [queryParams]="{ vol_issue: '6' }">Current Issue</a></li>
+      <li><a routerLink="/archive">All Volumes</a></li>
+    </ul>
+
+    <div class="tree">
+      <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+        <mat-tree-node *matTreeNodeDef="let node" class="qk-tree-leaf">
+          <a *ngIf="node.route" [routerLink]="[node.route]" [queryParams]="{ vol_issue: node.volIssue }" class="qk-leaf-link">
+            <span class="tree-node-label">{{ node.name }}</span>
+          </a>
+        </mat-tree-node>
+
+        <mat-tree-node *matTreeNodeDef="let node; when: hasChild" class="qk-tree-parent">
+          <button
+            type="button"
+            class="qk-tree-toggle"
+            matTreeNodeToggle
+            [attr.aria-label]="'Toggle ' + node.name"
+          >
+            <span class="qk-toggle-box">{{ treeControl.isExpanded(node) ? '−' : '+' }}</span>
+            <span class="tree-node-label">{{ node.name }}</span>
+          </button>
+        </mat-tree-node>
+      </mat-tree>
+    </div>
+  </div>
+</aside>
   
       

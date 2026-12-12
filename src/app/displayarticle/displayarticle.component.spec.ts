@@ -119,6 +119,19 @@ describe('DisplayarticleComponent public access', () => {
     expect(fixture.nativeElement.querySelector('app-pdf-viewer')).not.toBeNull();
   });
 
+  it('shows both View and Download for open-access articles in non-public volumes', () => {
+    policy.next(['1', '2']);
+    component.select.vol_issue = '6';
+    component.select.isOpenAccess = true;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-pdf-viewer')).not.toBeNull();
+    const downloadLink = fixture.nativeElement.querySelector('#downloadpass');
+    expect(downloadLink).not.toBeNull();
+    downloadLink.click();
+    expect(downloads.downloadFileByItemId).toHaveBeenCalledWith('article-1');
+    expect(api.getData).toHaveBeenCalledWith('/author/downloads/article-1');
+  });
+
   it('hides the Edit Article button for non-admins and shows it with PDF disclaimer for admins', () => {
     expect(fixture.nativeElement.querySelector('#adminEditArticleBtn')).toBeNull();
 
