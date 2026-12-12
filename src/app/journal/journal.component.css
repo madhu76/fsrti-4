@@ -1,220 +1,383 @@
-.sidenav {
-    text-align: center;
-    padding: 20px;
+.qkcont_box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 15px 40px;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.sidenav .btn {
-    background-color: #3f51b5;
-    color: white;
-    font-size: 20px;
+.qk-three-col {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 280px;
+  gap: 32px;
+  align-items: start;
 }
 
-.btn {
-    width: 250px;
-    font-family: NexusSerif, Georgia, serif;
-    font-size: 16px;
+.qk-left-col,
+.qk-center-col,
+.qk-right-col {
+  min-width: 0;
 }
 
-.btn:focus {
-    box-shadow: none !important;
+.hpg-section-title {
+  margin: 0 0 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 34px;
+  color: #313131;
 }
 
-figure img {
-    margin-top: 40px;
-    box-shadow: 10px 15px 40px #888888;
+/* About this Journal */
+.gyjour {
+  padding-bottom: 26px;
 }
 
-figure img:hover {
-    transform: scale(1.05);
+.gyjour-text {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #313131;
 }
 
-figcaption {
-    padding-top: 5px;
+.gyjour-text a {
+  color: #2267c7;
+  text-decoration: none;
 }
 
-a {
-    text-decoration: none;
-    color: black;
+.gyjour-text a:hover {
+  text-decoration: underline;
 }
 
-.container .description p,
-.btn,
-ul,
-ol {
-    font-size: 20px;
-    line-height: 25px;
-    font-family: NexusSerif, Georgia, serif;
+.read-more-inline {
+  margin-left: 6px;
+  color: #313131 !important;
+  text-decoration: underline !important;
+  font-weight: 500;
 }
 
-.description h2 {
-    font-size: 1.5em;
+.read-more-inline:hover {
+  color: #2267c7 !important;
 }
 
-.tooltip {
-    font-size: large;
-    height: auto;
-    width: auto;
+.gyjour-url {
+  margin: 0 0 12px;
+  font-size: 15px;
 }
 
-.description p,
-p ol,
-ul {
-    /* text-align: justify; */
-    font-family: NexusSerif, Georgia, serif;
+.gyjour-url a {
+  color: #2267c7;
+  text-decoration: underline;
 }
 
-.description p span {
-    color: #007398;
+.founder-inline {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #444444;
+  position: relative;
 }
 
-.header {
-    float: left;
-    padding: 15px;
-    padding-left: 0;
-    width: 100%;
+.founder-label {
+  font-weight: 700;
+  color: #313131;
 }
 
-.brand-name {
-    float: none;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 500;
-    font-size: 28px;
+.founder-inline .name {
+  color: #2267c7;
+  cursor: pointer;
 }
-
-.brand-name small {
-    display: block;
-    font-size: 18px;
-    text-align: end;
-    margin-right: 40px;
-    font-family: cursive;
-}
-
-.readbutton {
-    float: right;
-    margin-bottom: 15px;
-}
-
-.underline {
-    border-bottom: 3px solid transparent;
-    border-color: #1fd1f9;
-    border-image: linear-gradient(315deg, #1fd1f9 0%, #b621fe 74%);
-    border-image-slice: 1;
-}
-
-mat-tab-group .content p {
-    font-size: 10px;
-}
-
-
-/* mat-tab{
-    font-size: 20px;
-} */
 
 .myhoverclass,
 .title {
-    position: relative;
-    display: inline-block;
+  position: relative;
 }
 
 .myhoverclasscontent {
-    display: none;
-    position: relative;
-    background-color: #f1f1f1;
-    max-width: 600px;
-    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-    padding: 3px;
-    margin: 2px;
-    z-index: 1;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 20;
+  display: none;
+  width: min(560px, calc(100vw - 48px));
+  padding: 14px 16px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 }
 
-.title:hover .myhoverclasscontent {
-    display: block;
+.myhoverclasscontent p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #313131;
 }
 
-.myhoverclass:hover .name {
-    color: blue;
+.myhoverclasscontent a {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #2267c7;
+  word-break: break-all;
 }
 
-.show-less {
-    height: 4rem;
-    overflow: hidden;
-    padding: 1rem;
+.title:hover .myhoverclasscontent,
+.title:focus-within .myhoverclasscontent {
+  display: block;
 }
 
-/* Marquee */
+/* Latest Articles (exact Hill Publishing style) */
+.qkwzbox {
+  padding-top: 4px;
+}
 
-.marquee-container {
-    height: 250px; /* Adjust height as needed */
-    overflow: hidden;
-    position: relative;
-    background-color: #ffffff; /* Light background for better contrast */
-    border: 1px solid #ddd; /* Subtle border */
-    padding: 15px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
-    border-radius: 8px; /* Rounded corners */
+.articles-loading {
+  padding: 16px 0;
+  color: #666666;
+  font-size: 14px;
+}
+
+.hpg-article-item {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.hpg-article-item:first-of-type {
+  padding-top: 8px;
+}
+
+.hpg-article-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.hpg-article-type {
+  font-weight: 700;
+  color: #313131;
+}
+
+.hpg-oa-label {
+  color: #8e1530;
+  font-weight: 400;
+}
+
+.hpg-article-title {
+  margin: 0 0 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.hpg-article-title a {
+  color: #2267c7;
+  text-decoration: none;
+}
+
+.hpg-article-title a:hover {
+  color: #144083;
+  text-decoration: underline;
+}
+
+.hpg-article-authors {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #313131;
+}
+
+.hpg-article-journal {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.hpg-article-journal a {
+  color: #144083;
+  text-decoration: none;
+}
+
+.hpg-article-journal a:hover {
+  text-decoration: underline;
+}
+
+.hpg-article-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hpg-btn-pdf,
+.hpg-btn-html {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none !important;
+  background: #ffffff;
+}
+
+.hpg-btn-pdf {
+  border: 1px solid #d9534f;
+  color: #ff1d1d !important;
+}
+
+.hpg-btn-pdf:hover {
+  background: #fff5f5;
+}
+
+.hpg-btn-html {
+  border: 1px solid #2267c7;
+  color: #2267c7 !important;
+}
+
+.hpg-btn-html:hover {
+  background: #f2f7fd;
+}
+
+.hpg-article-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13.5px;
+  color: #555555;
+}
+
+.hpg-article-stats strong {
+  color: #2267c7;
+  font-weight: 400;
+}
+
+.hpg-more-articles {
+  padding-top: 18px;
+}
+
+.hpg-more-articles a {
+  color: #8e1530;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.hpg-more-articles a:hover {
+  color: #731026;
+}
+
+/* Right Rail: Recommended Reading + Special Issue */
+.qkwztj {
+  padding-bottom: 28px;
+}
+
+.hpg-rec-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.hpg-rec-item:first-of-type {
+  padding-top: 4px;
+}
+
+.hpg-rec-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  line-height: 1.42;
+  color: #313131;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hpg-rec-title:hover {
+  color: #2267c7;
+}
+
+.hpg-rec-meta {
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.hpg-rec-counts {
+  margin-top: 2px;
+}
+
+.hpg-rec-counts strong {
+  color: #2267c7;
+  font-weight: 400;
+}
+
+.qktklist {
+  padding-bottom: 20px;
+}
+
+.hpg-si-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.hpg-si-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #2267c7;
+  text-decoration: none;
+}
+
+.hpg-si-title:hover {
+  color: #144083;
+  text-decoration: underline;
+}
+
+.hpg-si-meta {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #555555;
+}
+
+.hpg-si-meta strong {
+  color: #313131;
+  font-weight: 600;
+}
+
+.hpg-si-more {
+  padding-top: 12px;
+}
+
+.hpg-si-more a {
+  color: #8e1530;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+@media (max-width: 1099.98px) {
+  .qk-three-col {
+    grid-template-columns: 195px minmax(0, 1fr);
   }
-  
-  .marquee {
-    position: absolute;
-    width: 100%;
-    animation: scroll 30s linear infinite; /* Adjust the duration here */
+
+  .qk-right-col {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #eaeaea;
   }
-  
-  .marquee:hover {
-    animation-play-state: paused;
+}
+
+@media (max-width: 767.98px) {
+  .qk-three-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  
-  .announcement {
-    margin-bottom: 30px; /* Space between announcements */
-    padding: 10px;
-    background-color: #f9f9f9; /* Light background for each item */
-    border-radius: 5px;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05); /* Subtle shadow */
-    transition: transform 0.3s ease;
+
+  .qk-right-col {
+    grid-template-columns: 1fr;
   }
-  
-  .announcement:hover {
-    transform: translateY(-5px); /* Slight lift on hover */
-  }
-  
-  .theme {
-    font-size: 1.2rem; /* Larger and bolder font for themes */
-    font-weight: 600;
-    color: #333; /* Darker text color */
-    margin-bottom: 8px;
-  }
-  
-  .editors {
-    font-size: 0.9rem;
-    color: #666; /* Subtle color for secondary text */
-    margin-bottom: 10px;
-  }
-  
-  .read-more {
-    display: inline-block;
-    font-size: 0.9rem;
-    color: #007bff; /* Primary color for links */
-    text-decoration: none;
-    margin-bottom: 8px;
-    transition: color 0.3s ease;
-  }
-  
-  .read-more:hover {
-    color: #0056b3; /* Darker shade on hover */
-  }
-  
-  .last-date {
-    font-size: 0.8rem;
-    color: #999; /* Light color for deadline text */
-    font-style: italic;
-  }
-  
-  @keyframes scroll {
-    0% {
-      top: 100%;
-    }
-    100% {
-        top: var(--scroll-end); /* Use the CSS variable */
-    }
-  }
-  
+}

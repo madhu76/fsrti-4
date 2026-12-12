@@ -63,6 +63,7 @@ import { TelemetryInterceptor } from './Services/telemetry.interceptor';
 import { GlobalErrorHandler } from './global-error.handler';
 import { NotificationComponent } from './common/notification.component';
 import { PdfViewerComponent } from './common/pdf-viewer.component';
+import { JournalHeaderComponent } from './journal-header/journal-header.component';
 
 export function initTelemetry(telemetry: TelemetryService) {
   return () => telemetry.init();
@@ -101,7 +102,8 @@ export function initTelemetry(telemetry: TelemetryService) {
     ArchiveComponent,
     PublicationpoliciesComponent,
     NotificationComponent,
-    PdfViewerComponent
+    PdfViewerComponent,
+    JournalHeaderComponent
 
   ],
   imports: [

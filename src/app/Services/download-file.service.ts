@@ -14,7 +14,7 @@ export class DownloadFileService {
   downloadFileByItemId(item_id) {
     let headers = new HttpHeaders();
     headers = headers.set('Accept', 'application/pdf');
-    this.fileUrlService.getPdfUrlByItemId(item_id).subscribe((res: any) => {
+    this.fileUrlService.getPdfUrlByItemId(item_id, true).subscribe((res: any) => {
       this.http.get(res, { headers: headers, responseType: 'blob' }).subscribe((data) => {
         // Create blob link to download
         const blob = new Blob([data], { type: 'application/pdf' });

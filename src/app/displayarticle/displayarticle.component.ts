@@ -69,6 +69,13 @@ export class DisplayarticleComponent implements OnInit, OnDestroy {
   readonly maxUploadSizeLabel = MAX_UPLOAD_SIZE_LABEL;
   private authSubscription: Subscription;
 
+  get isPublicVolume(): boolean {
+    if (!this.select || !this.publicViewVolumes) {
+      return false;
+    }
+    return this.publicViewVolumes.includes(String(this.select.vol_issue).split('.')[0]);
+  }
+
   get viewOnly(): boolean {
     if (!this.select) {
       return false;
@@ -76,8 +83,11 @@ export class DisplayarticleComponent implements OnInit, OnDestroy {
     if (this.select.isOpenAccess) {
       return true;
     }
-    return !!this.publicViewVolumes &&
-      this.publicViewVolumes.includes(String(this.select.vol_issue).split('.')[0]);
+    return this.isPublicVolume;
+  }
+
+  get canDownload(): boolean {
+    return Boolean(this.select && this.publicViewVolumes && !this.isPublicVolume);
   }
 
   get isCustomResearch(): boolean {
@@ -411,7 +421,7 @@ export class DisplayarticleComponent implements OnInit, OnDestroy {
 
   downloadFile(event: Event, item_id) {
     event.preventDefault();
-    if (!this.publicViewVolumes || this.viewOnly) {
+    if (!this.canDownload) {
       this.notifications.warning('Downloads are unavailable. Please use View for public volumes.');
       return;
     }

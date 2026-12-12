@@ -1,0 +1,62 @@
+<section class="qkheadbox" aria-label="Journal Masthead">
+  <div class="qkhead">
+    <div class="qkmc_tp">
+      <a class="qk-cover-link" routerLink="/">
+        <img
+          class="qk-cover-img"
+          src="https://res.cloudinary.com/dvj9jchje/image/upload/v1616838294/jisstcover_knrbin.jpg"
+          alt="Journal of Innovation Sciences and Sustainable Technologies cover"
+        />
+      </a>
+      <div class="qk-info">
+        <h1 class="qk-title">
+          <a routerLink="/">Journal of Innovation Sciences and Sustainable Technologies</a>
+        </h1>
+        <div class="qk-meta-grid">
+          <div class="qk-meta-item">ISSN Online: 2583-3324</div>
+          <div class="qk-meta-item">Frequency: Quarterly</div>
+          <div class="qk-meta-item">Publisher: FSRTI</div>
+
+          <div class="qk-meta-item">Mode: Hybrid / Open Access</div>
+          <div class="qk-meta-item">
+            Email: <a href="mailto:jisst@researchfoundation.in">jisst@researchfoundation.in</a>
+          </div>
+          <div class="qk-meta-item">
+            Website: <a href="https://jisst.com/" target="_blank" rel="noopener noreferrer">https://jisst.com/</a>
+          </div>
+
+          <div class="qk-meta-item qk-stat" *ngIf="statsLoaded">
+            <a [routerLink]="['/articles']" [queryParams]="{ vol_issue: '6' }">Total View: {{ totalViews | number }}</a>
+          </div>
+          <div class="qk-meta-item qk-stat" *ngIf="statsLoaded">
+            <a [routerLink]="['/articles']" [queryParams]="{ vol_issue: '6' }">Downloads: {{ totalDownloads | number }}</a>
+          </div>
+          <div class="qk-meta-item qk-stat" *ngIf="statsLoaded">
+            <a routerLink="/archive">Published Articles: {{ totalArticles }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="searchbox">
+    <form class="searchnr" (submit)="onSearch($event)">
+      <label class="search-label" for="journal-search-input">Search articles within this journal</label>
+      <div class="search-controls">
+        <input
+          id="journal-search-input"
+          type="text"
+          class="search-input"
+          name="q"
+          [(ngModel)]="searchQuery"
+          placeholder="Keywords"
+        />
+        <button type="submit" class="search-btn">Search</button>
+      </div>
+      <a class="submit-article-link" routerLink="/submission">
+        <span>Submit an article</span>
+        <span class="submit-corner" aria-hidden="true"></span>
+      </a>
+    </form>
+  </div>
+</section>

@@ -20,12 +20,15 @@ export class FileUrlService {
     private apiDataService: ApiDataService
   ) { }
 
-  getPdfUrlByItemId(item_id) {
+  getPdfUrlByItemId(item_id, forDownload: boolean = false) {
     let headers = new HttpHeaders();
     if (this.authService.accessToken) {
       headers = headers.set('Authorization', 'Bearer ' + this.authService.accessToken);
     }
-    const params = new HttpParams().set('item_id', String(item_id));
+    let params = new HttpParams().set('item_id', String(item_id));
+    if (forDownload) {
+      params = params.set('download', 'true');
+    }
     return this.http.get(this.apiDataService.url + '/author/articles/pdf-url', {
       responseType: 'text',
       headers,

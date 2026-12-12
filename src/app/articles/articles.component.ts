@@ -38,6 +38,7 @@ export class ArticlesComponent implements OnInit {
   isLoading = true;
   articles = [];
   vol_issue = '';
+  searchQuery = '';
   mostView = [];
   mappings:any = {};
   currArticles:any = [];
@@ -51,7 +52,7 @@ export class ArticlesComponent implements OnInit {
   }
 
   isArticleViewOnly(article: any): boolean {
-    return Boolean(article && article.isOpenAccess) || this.isViewOnly(article && article.vol_issue);
+    return this.isViewOnly(article && article.vol_issue);
   }
 
   constructor(private apiData: ApiDataService, public auth: AuthService,
@@ -97,17 +98,36 @@ export class ArticlesComponent implements OnInit {
         this.isLoading = false;
         this.activatedRoute.queryParams.subscribe(params => {
           this.vol_issue = params['vol_issue'] ? String(params['vol_issue']) : '';
+          this.searchQuery = params['q'] ? String(params['q']).trim() : '';
           this.volumeDisplayName = getVolumeDisplayName(this.vol_issue);
           this.contentsUrl = getVolumeContentsUrl(this.vol_issue);
-          const isSingleVolume = this.vol_issue && !this.vol_issue.includes('.');
-          this.currArticles = this.articles.filter(article => {
-            const artVol = article.vol_issue ? String(article.vol_issue) : '';
-            if (isSingleVolume) {
-              return artVol === this.vol_issue || artVol.startsWith(this.vol_issue + '.');
-            }
-            return artVol === this.vol_issue;
-          });
-          this.isEditorialIssue = this.vol_issue==='1.1' || this.vol_issue=='3.2' || this.vol_issue==='3.3' || this.vol_issue == '4.2';
+          if (this.searchQuery) {
+            const q = this.searchQuery.toLowerCase();
+            this.currArticles = this.articles.filter(article => {
+              const hay = [
+                article.title,
+                article.author,
+                article.keywords,
+                article.abstract,
+                article.jname
+              ].filter(Boolean).join(' ').toLowerCase();
+              return hay.includes(q);
+            });
+            this.isEditorialIssue = false;
+          } else {
+            const isSingleVolume = this.vol_issue && !this.vol_issue.includes('.');
+            this.currArticles = this.articles.filter(article => {
+              const artVol = article.vol_issue ? String(article.vol_issue) : '';
+              if (!this.vol_issue) {
+                return true;
+              }
+              if (isSingleVolume) {
+                return artVol === this.vol_issue || artVol.startsWith(this.vol_issue + '.');
+              }
+              return artVol === this.vol_issue;
+            });
+            this.isEditorialIssue = this.vol_issue==='1.1' || this.vol_issue=='3.2' || this.vol_issue==='3.3' || this.vol_issue == '4.2';
+          }
         }); 
         this.apiData.getData('/author/views')
           .subscribe((result: any) => {

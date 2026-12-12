@@ -39,6 +39,20 @@ export class JournalComponent implements OnInit {
     this.dataSource.data = TREE_DATA;
   }
 
+  get latestArticles(): any[] {
+    if (!Array.isArray(this.articles) || this.articles.length === 0) {
+      return [];
+    }
+    return this.articles.slice().reverse().slice(0, 8);
+  }
+
+  get recommendedArticles(): any[] {
+    const source = Array.isArray(this.downloads) && this.downloads.length > 0
+      ? this.downloads
+      : this.articles;
+    return Array.isArray(source) ? source.slice(0, 5) : [];
+  }
+
   private _transformer = (node: FoodNode, level: number) => {
     return {
       expandable: !!node.children && node.children.length > 0,
